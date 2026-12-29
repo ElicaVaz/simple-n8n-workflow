@@ -1,0 +1,148 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "SPREADSHEET",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1956087002,
+          "mode": "name"  
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "806c6bba-4dfa-40a6-99c6-fdca28265ea0",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Email }}",
+        "subject": "Thank you for contacting us",
+        "emailType": "text",
+        "message": "=Hello {{ $json.Name }}, thank you for contacting us. We will send more details soon",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "8ec56551-1f44-4ea9-81e8-13c4eaa6e831",
+      "name": "Send a message",
+      "webhookId": "3c6a65bb-ba6e-4ee1-86d2-948a8b3a2679"
+      },
+    {
+      "parameters": {
+        "familyName": "={{ $('Google Sheets Trigger').item.json.Name }}",
+        "additionalFields": {
+          "emailsUi": {
+            "emailsValues": [
+              {
+                "type": "work",
+                "value": "={{ $('Google Sheets Trigger').item.json.Email }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleContacts",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "0f9aa0e0-0c1f-4565-826b-5b185b7edaad",
+      "name": "Create a contact",
+      },
+    {
+      "parameters": {
+        "sendTo": "elica@gmail.com",
+        "subject": "You got a new contact",
+        "emailType": "text",
+        "message": "={{ $('Google Sheets Trigger').item.json.Name }}, {{ $('Google Sheets Trigger').item.json.Email }} sent a new email about {{ $('Google Sheets Trigger').item.json.Description }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        672,
+        0
+      ],
+      "id": "79c65dd7-779a-441f-8f11-89eb24fde147",
+      "name": "Send a message1",
+      "webhookId": "edea6754-1faf-455f-81fe-f2432994a02f",
+      }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Create a contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a contact": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "749aa0c5-305e-4477-b42f-6cbd5830191b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f905b441d7fa0dc3c25df6150aaa78a999c5732a84e8372003d137dce477c4b"
+  },
+  "nodeGroups": [],
+  "id": "tmAbHQP9ZEXxVOtR",
+  "tags": []
+}
